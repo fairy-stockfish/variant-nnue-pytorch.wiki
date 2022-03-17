@@ -3,7 +3,7 @@ Since the variant NNUE training code is based on https://github.com/glinscott/nn
 ### Training data generation
 There is training data generation code based on different engines
 * Fairy-Stockfish (all variants): https://github.com/ianfab/Fairy-Stockfish/tree/tools
-* YaneuraOu (for Shogi): https://github.com/ianfab/YaneuraOu/tree/fairy_bin
+* YaneuraOu (for Shogi): https://github.com/ianfab/YaneuraOu/tree/fairy_bin (includes changes to adapt for Fairy-Stockfish training data format)
 * NewGG (for Xiangqi): https://github.com/ianfab/NewGG/tree/gensfen (work in progress)
 
 ### NNUE training
