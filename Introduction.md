@@ -7,4 +7,4 @@ There is training data generation code based on different engines
 * NewGG (for Xiangqi): https://github.com/ianfab/NewGG/tree/gensfen (work in progress)
 
 ### NNUE training
-In order to run NNUE training for specific variants, the code requires minor adjustments to specify board size, piece types, etc. See the branches for specific variants in order to identify the typical required changes. Remember to always recompile the training data loader after such adjustments.
+In order to run NNUE training for specific variants, the code requires minor adjustments to specify board size, piece types, etc. See the [branches for specific variants](https://github.com/ianfab/variant-nnue-pytorch/branches) in order to identify the typical required changes. Remember to always recompile the training data loader after such adjustments.
