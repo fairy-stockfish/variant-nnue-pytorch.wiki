@@ -7,7 +7,17 @@ There is training data generation code based on different engines
 * NewGG (for Xiangqi): https://github.com/ianfab/NewGG/tree/gensfen (work in progress)
 
 ### NNUE training
-In order to run NNUE training for specific variants, the code requires minor adjustments to specify board size, piece types, etc. See the [branches for specific variants](https://github.com/ianfab/variant-nnue-pytorch/branches) in order to identify the typical required changes. Remember to always recompile the training data loader after such adjustments (https://github.com/ianfab/variant-nnue-pytorch#build-the-fast-dataloader).
+In order to run NNUE training for specific variants, the code requires minor adjustments to specify board size, piece types, etc. See the [branches for specific variants](https://github.com/ianfab/variant-nnue-pytorch/branches) in order to identify the typical required changes. The [changes for minishogi](https://github.com/ianfab/variant-nnue-pytorch/commit/fbcf10e4695c22adcf1cf98de00ce2bafa37dc93) are a typical example.
+* lib/nnue_training_data_formats.h: Change following the defines as needed. The `PIECE_COUNT` is the maximum number of pieces on the board.
+```
+#define FILES 8
+#define RANKS 8
+#define PIECE_TYPES 6
+#define PIECE_COUNT 32
+#define POCKETS false
+```
+* variant.py: Similar updates are required here. For obtaining piece values, simply set the variant in the training data generator, then it will print piece values that can be copy&pasted.
+Remember to always recompile the training data loader after such adjustments (https://github.com/ianfab/variant-nnue-pytorch#build-the-fast-dataloader).
 
 ### Limitations
 * Both the training data generation tool as well as this repository only support the `bin` format and no `binpack` or `plain` formats.
