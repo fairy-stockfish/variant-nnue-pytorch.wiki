@@ -8,7 +8,7 @@ setoption name Threads value 8
 setoption name Hash value 2048
 setoption name UCI_Variant value extinction
 isready
-generate_training_data depth 2 count 10000000 random_multi_pv 4 random_multi_pv_diff 100 random_move_count 8 random_move_max_ply 20 write_min_ply 5 eval_limit 10000 set_recommended_uci_options data_format bin output_file_name bootstrap_extinction.bin
+generate_training_data depth 2 count 10000000 random_multi_pv 4 random_multi_pv_diff 100 random_move_count 8 random_move_max_ply 20 write_min_ply 5 eval_limit 10000 set_recommended_uci_options data_format bin output_file_name extinction.bin
 quit
 ```
 
@@ -21,6 +21,12 @@ setoption name EvalFile value somevariant-1234567890ab.nnue
 ### Settings
 * Since only `bin` format is supported, you need to specify `data_format bin`.
 * For variants with a low branching factor like losers/antichess, it is recommended to increase the `random_multi_pv_diff` in order to increase the variety of positions.
+
+### Generating data from old HalfKP networks
+If you want to use an old HalfKP NNUE network to start generating training data, you can use the old generator code at https://github.com/ianfab/variant-nnue. The syntax for the training data generation command looks slightly different. An example is:
+```
+gensfen depth 2 loop 100000000 random_multi_pv 4 random_multi_pv_diff 100 random_move_count 8 random_move_maxply 20 write_minply 5 write_maxply 200 eval_limit 10000 set_recommended_uci_options sfen_format bin output_file_name extinction.bin
+```
 
 ## Training data generation using YaneuraOu (for Shogi)
 https://github.com/ianfab/YaneuraOu/tree/fairy_bin
