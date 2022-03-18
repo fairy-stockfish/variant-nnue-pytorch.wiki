@@ -3,7 +3,7 @@
 In principle almost all variants supported by Fairy-Stockfish can also be trained using this repository, including user-defined variants. However, currently there are a few additional (more practical than theoretical) limitations
 * At most 15 piece types per variant
 * At most 40-60 pieces on the board (depending on the board size and the number of pockets, if any)
-* At most 2 times the number of files pieces in hand per piece type (e.g., 2x8 = 16 pawns in crazyhouse, or 2x9 = 18 in shogi)
+* At most 2 times the number of files pieces in hand per piece type (e.g., 2x8 = 16 in crazyhouse, or 2x9 = 18 in shogi)
 
 ### Common errors
 #### In the training data generation the number of FENs per second suddenly starts to drop or gets stuck entirely.
