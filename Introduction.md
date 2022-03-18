@@ -8,7 +8,7 @@ There is training data generation code based on different engines
 
 ### NNUE training
 In order to run NNUE training for specific variants, the code requires minor adjustments to specify board size, piece types, etc. See the [branches for specific variants](https://github.com/ianfab/variant-nnue-pytorch/branches) in order to identify the typical required changes. The [changes for minishogi](https://github.com/ianfab/variant-nnue-pytorch/commit/fbcf10e4695c22adcf1cf98de00ce2bafa37dc93) are a typical example.
-* lib/nnue_training_data_formats.h: Change the below defines as needed. The `PIECE_COUNT` is the maximum number of pieces on the board. Remember to always recompile the training data loader after updating this file (https://github.com/ianfab/variant-nnue-pytorch#build-the-fast-dataloader).
+* [lib/nnue_training_data_formats.h](https://github.com/ianfab/variant-nnue-pytorch/blob/master/lib/nnue_training_data_formats.h#L57-L62): Change the below defines as needed. The `PIECE_COUNT` is the maximum number of pieces on the board. Remember to always recompile the training data loader after updating this file (https://github.com/ianfab/variant-nnue-pytorch#build-the-fast-dataloader).
 ```
 #define FILES 8
 #define RANKS 8
@@ -16,7 +16,7 @@ In order to run NNUE training for specific variants, the code requires minor adj
 #define PIECE_COUNT 32
 #define POCKETS false
 ```
-* variant.py: Similar updates are required here. For obtaining piece values, simply set the variant in the training data generator, then it will print piece values that can be copy&pasted.
+* [variant.py](https://github.com/ianfab/variant-nnue-pytorch/blob/master/variant.py): Similar updates are required here. For obtaining piece values, simply set the variant in the training data generator, then it will print piece values that can be copy&pasted.
 
 ### Limitations
 * Both the training data generation tool as well as this repository only support the `bin` format and no `binpack` or `plain` formats.
