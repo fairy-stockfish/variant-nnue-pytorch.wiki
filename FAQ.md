@@ -2,7 +2,7 @@
 #### Which variants are supported?
 In principle almost all variants supported by Fairy-Stockfish can also be trained using this repository, including user-defined variants. However, currently there are a few additional (more practical than theoretical) limitations
 * Only 15 piece types per variant
-* At most 40 pieces on the board
+* Depending on the board size and whether there are pieces in hand, at most 40-60 pieces on the board
 * At most 2 times the number of files pieces in hand per piece type
 
 ### Common errors
