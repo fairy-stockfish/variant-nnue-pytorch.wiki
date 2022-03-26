@@ -30,3 +30,12 @@ gensfen depth 2 loop 100000000 random_multi_pv 4 random_multi_pv_diff 100 random
 
 ## Training data generation using YaneuraOu (for Shogi)
 https://github.com/ianfab/YaneuraOu/tree/fairy_bin
+### Example
+```
+usi
+setoption name Threads value 8
+setoption name USI_Hash value 2048
+isready
+gensfen loop 20000000 depth 1 write_minply 6 random_multi_pv_diff 200 random_multi_pv 4 random_move_count 8 eval_limit 10000 output_file_name shogi.bin
+quit
+```
