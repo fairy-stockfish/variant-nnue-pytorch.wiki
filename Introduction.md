@@ -7,7 +7,7 @@ There is training data generation code based on different engines
 * NewGG (for Xiangqi): https://github.com/ianfab/NewGG/tree/gensfen (work in progress)
 
 ### NNUE training
-In order to run NNUE training for specific variants, the code requires minor adjustments to specify board size, piece types, etc. See the [branches for specific variants](https://github.com/ianfab/variant-nnue-pytorch/branches) in order to identify the typical required changes. The [changes for minishogi](https://github.com/ianfab/variant-nnue-pytorch/commit/fbcf10e4695c22adcf1cf98de00ce2bafa37dc93) are a typical example.
+In order to run NNUE training for specific variants, the code requires minor adjustments to specify board size, piece types, etc. The reason for that is that the training code is variant-agnostic and other than those minor adaptations has no knowledge of the rules of the variants. See the [branches for specific variants](https://github.com/ianfab/variant-nnue-pytorch/branches) in order to identify the typical required changes. The [changes for minishogi](https://github.com/ianfab/variant-nnue-pytorch/commit/fbcf10e4695c22adcf1cf98de00ce2bafa37dc93) are a good example. The training data generator also prints the recommended training code changes when setting a variant using the `UCI_Variant`.
 * [lib/nnue_training_data_formats.h](https://github.com/ianfab/variant-nnue-pytorch/blob/master/lib/nnue_training_data_formats.h#L57-L62): Change the below defines as needed. The `PIECE_COUNT` is the maximum number of pieces on the board. The `KING_SQUARES` needs to be changed to 9 for Xiangqi/Janggi and to 1 for variants without kings. Remember to always recompile the training data loader after updating this file (https://github.com/ianfab/variant-nnue-pytorch#build-the-fast-dataloader).
 ```
 #define FILES 8
@@ -17,7 +17,7 @@ In order to run NNUE training for specific variants, the code requires minor adj
 #define POCKETS false
 #define KING_SQUARES FILES * RANKS
 ```
-* [variant.py](https://github.com/ianfab/variant-nnue-pytorch/blob/master/variant.py): Similar updates are required here. For obtaining piece values, simply set the variant in the training data generator, then it will print piece values that can be copy&pasted.
+* [variant.py](https://github.com/ianfab/variant-nnue-pytorch/blob/master/variant.py): Similar updates are required here, and in addition to that the initial guesses for piece values need to be defined. To get these simply set the variant in the training data generator, then it will print piece values that can be copy&pasted.
 
 ### Limitations
 * Both the training data generation tool as well as this repository only support the `bin` format and no `binpack` or `plain` formats.
