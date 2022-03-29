@@ -30,7 +30,7 @@ gensfen depth 2 loop 100000000 random_multi_pv 4 random_multi_pv_diff 100 random
 ```
 
 ## Training data generation using YaneuraOu (for Shogi)
-https://github.com/ianfab/YaneuraOu/tree/fairy_bin
+In order to generate data compatible to this trainer, you need to use the customized YaneuraOu training data generator from https://github.com/ianfab/YaneuraOu/tree/fairy_bin. Its syntax is slightly different from the Fairy-Stockfish data generator, see the example below.
 ### Example
 ```
 usi
