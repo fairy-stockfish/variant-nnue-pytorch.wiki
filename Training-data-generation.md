@@ -23,6 +23,12 @@ setoption name EvalFile value somevariant-1234567890ab.nnue
 * The `count` and `depth` of the training data are the main factors influencing the strength of the resulting NNUE net. Usually at least 100M positions should be used to get decent results. A higher depth generally should be better, but also takes much longer to generate. Depths 4-5 usually already give quite good results.
 * For variants with a low branching factor like losers/antichess, it is recommended to increase the `random_multi_pv_diff` in order to increase the variety of positions.
 * You can lower/increase the `eval_diff_limit` (default: 500) to be more/less restrictive in the definition of quiet positions, since this defines the filter threshold for the (absolute) difference between qsearch and static evaluation.
+* You can specify an opening book by adding the `book` argument like e.g. `book startingpositions.epd`. This file should contain one FEN/EPD per line, e.g., for Janggi:
+```
+rnba1abnr/4k4/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/4K4/RNBA1ABNR w - - 0 1
+rbna1abnr/4k4/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/4K4/RNBA1ABNR w - - 0 1
+...
+```
 
 ### Generating data from old HalfKP networks
 If you want to use an old HalfKP NNUE network to start generating training data, you can use the old generator code at https://github.com/ianfab/variant-nnue. However, since the training data format was changed in the meantime, this will only work with older versions of the trainer, the latest compatible version should be https://github.com/ianfab/variant-nnue-pytorch/tree/91c302941acb131fbabb441dd6ced992ec04dfcb. Also the syntax for the training data generation command looks slightly different. An example is:
