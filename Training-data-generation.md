@@ -20,6 +20,7 @@ setoption name EvalFile value somevariant-1234567890ab.nnue
 
 ### Settings
 * Since only `bin` format is supported, you need to specify `data_format bin`.
+* The `count` and `depth` of the training data are the main factors influencing the strength of the resulting NNUE net. Usually at least 100M positions should be used to get decent results. A higher depth generally should be better, but also takes much longer to generate. Depths 4-5 usually already give quite good results.
 * For variants with a low branching factor like losers/antichess, it is recommended to increase the `random_multi_pv_diff` in order to increase the variety of positions.
 * You can lower/increase the `eval_diff_limit` (default: 500) to be more/less restrictive in the definition of quiet positions, since this defines the filter threshold for the (absolute) difference between qsearch and static evaluation.
 
