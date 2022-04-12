@@ -4,6 +4,7 @@ In principle almost all variants supported by Fairy-Stockfish can also be traine
 * At most 15 piece types per variant
 * At most 40-60 pieces on the board (depending on the board size and the number of pockets, if any)
 * At most 2 times the number of files of pieces in hand per piece type (e.g., 2x8 = 16 in crazyhouse, or 2x9 = 18 in shogi). The absolute limit currently is 31, which however anyway is larger than 2*12 for the largest supported board size.
+* Variants where the king piece (if existing) only has a limited area available to move to (such as the palace in minixiangqi) require manual code changes, with the exception of Xiangqi/Janggi, for which this is already considered.
 
 These limitations are mainly for pragmatic reasons in order to avoid an unnecessarily big training data format and/or NNUE file size.
 
