@@ -4,7 +4,7 @@ The training command works the same as for the official trainer, e.g.,
 python train.py --threads 1 --num-workers 1 --gpus 1 --max_epochs 10 training_data.bin validation_data.bin
 ```
 
-* `--max_epochs`: number of epochs for training. One epoch is 20M positions, so choose the number of epochs according the amount of training data. E.g., for 200M positions in the `training_data.bin` file `--max_epochs` should be 10 (or slightly above).
+* `--max_epochs`: number of epochs for training. One epoch is 20M positions, so choose the number of epochs according to the amount of training data. E.g., for 200M positions in the `training_data.bin` file `--max_epochs` should be 10 (or slightly above).
 
 ### Resume from existing NNUE net
 If you want to continue training from an existing network, you need to first serialize it:
