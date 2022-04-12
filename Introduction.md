@@ -22,4 +22,4 @@ In order to run NNUE training for specific variants, the code requires minor adj
 ### Limitations
 * Both the training data generation tool as well as this repository only support the `bin` format and no `binpack` or `plain` formats.
 * Many of the helper scripts/functionality in the training data generation and this repository are not maintained and likely broken. The essential functionality of generating `bin` training data and using it for NNUE training of HalfKAv2 networks is working though.
-* Currently the training data format only supports up to 15 piece types. This could easily be extended, but so far there was no need to, and it would double the size of the training data.
+* See the [FAQ](https://github.com/ianfab/variant-nnue-pytorch/wiki/FAQ) for more info on supported variants and common pitfalls.
