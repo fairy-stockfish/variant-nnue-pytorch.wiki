@@ -27,11 +27,11 @@ On top of that there can be additional features in case a variant uses pieces in
 
 Since not only the number of features for a given king square, but also the number of king squares can vary, this is also taken account of. Usually the number of king squares simply equals the number of squares on the board. However, for variants where the king piece is limited to a certain area of the board, these accessible squares are mapped to a range corresponding to their number. E.g., for Xiangqi the palace has 9 squares, so the number of king squares is 9.
 
-For variants that do not have any king-like piece type that has a constant count of 1, the number of king squares is set to 1. Therefore, this is referred to Half(K)Av2, since in such a case the overparametrization with king squares disappears. One additional modification is required in this scenario, because the optimization of merging the two king feature planes is no longer possible, since they would otherwise be indistinguishable due to the missing overparametrization. Therefore the `RANKS * FILES * (2 * PIECE_TYPES - 1)` features are extended to `RANKS * FILES * (2 * PIECE_TYPES)`.
+For variants that do not have any king-like piece type that has a constant count of 1, the number of king squares is set to 1. Therefore, this is referred to as Half(K)Av2, since in such a case the overparametrization with king squares disappears. One additional modification is required in this scenario, because the optimization of merging the two king feature planes is no longer possible, since they would otherwise be indistinguishable due to the missing overparametrization. Therefore the `RANKS * FILES * (2 * PIECE_TYPES - 1)` features are extended to `RANKS * FILES * (2 * PIECE_TYPES)`.
 
 So overall the number of input features for a given variant is:
 
-`INPUT_FEATURES = KING_SQUARES * [RANKS * FILES * (NUM_KSQ != 1 ? 2 * PIECE_TYPES - 1 : 2 * PIECE_TYPES) + (2 * FILES) * (2 * NON_KING_PIECE_TYPES)]`
+`INPUT_FEATURES = KING_SQUARES * [RANKS * FILES * (KING_SQUARES != 1 ? 2 * PIECE_TYPES - 1 : 2 * PIECE_TYPES) + (DROPS ? (2 * FILES) * (2 * NON_KING_PIECE_TYPES) : 0)]`
 
 Also see the same calculation in https://github.com/ianfab/variant-nnue-pytorch/blob/master/halfka_v2.py.
 
