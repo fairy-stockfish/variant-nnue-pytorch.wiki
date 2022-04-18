@@ -31,7 +31,7 @@ For variants that do not have any king-like piece type that has a constant count
 
 So overall the number of input features for a given variant is:
 
-`KING_SQUARES * [RANKS * FILES * (NUM_KSQ != 1 ? 2 * PIECE_TYPES - 1 : 2 * PIECE_TYPES) + (2 * FILES) * (2 * NON_KING_PIECE_TYPES)]`
+`INPUT_FEATURES = KING_SQUARES * [RANKS * FILES * (NUM_KSQ != 1 ? 2 * PIECE_TYPES - 1 : 2 * PIECE_TYPES) + (2 * FILES) * (2 * NON_KING_PIECE_TYPES)]`
 
 Also see the same calculation in https://github.com/ianfab/variant-nnue-pytorch/blob/master/halfka_v2.py.
 
