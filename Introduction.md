@@ -19,6 +19,15 @@ In order to run NNUE training for specific variants, the code requires minor adj
 ```
 * [variant.py](https://github.com/ianfab/variant-nnue-pytorch/blob/master/variant.py): Similar updates are required here, and in addition to that the initial guesses for piece values need to be defined. To get these simply set the variant in the training data generator, then it will print piece values that can be copy&pasted.
 
+### Testing
+In order to test a trained NNUE network, there are several options depending on the variant.
+* [cutechess](https://github.com/cutechess/cutechess) is both available as a GUI and a command line client and can run engine matches for a large number of variants.
+* [variantfishtest](https://github.com/ianfab/variantfishtest) is a simple variant-agnostic testing script that can be used for testing of arbitrary variants in Fairy-Stockfish.
+* [fairyfishtest](https://github.com/ianfab/fairyfishtest) is another python script similar to variantfishtest and also can be used for all variants supported by Fairy-Stockfish. It is mainly used for testing four-player variants like bughouse.
+
+### Upload
+When a trained NNUE network performns well in testing, you can upload it via [this form](https://forms.gle/8Am9LTqXQJo43ps79) to make it available [here](https://drive.google.com/drive/folders/1m5PpiI3Kjzk_ow7F5RkwKnbO0Td-qb9J?usp=sharing). After that, please also update the [list of current strongest NNUE networks](https://github.com/ianfab/Fairy-Stockfish/wiki/List-of-networks), so that others can easily find it.
+
 ### Limitations
 * Both the training data generation tool as well as this repository only support the `bin` format and no `binpack` or `plain` formats.
 * Many of the helper scripts/functionality in the training data generation and this repository are not maintained and likely broken. The essential functionality of generating `bin` training data and using it for NNUE training of HalfKAv2 networks is working though.
