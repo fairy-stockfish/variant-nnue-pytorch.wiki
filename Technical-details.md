@@ -38,3 +38,9 @@ Also see the same calculation in https://github.com/ianfab/variant-nnue-pytorch/
 ## File size
 
 Since the feature transformer weights consume a large part of the size of an NNUE file, the file size can be roughly estimated as the number of input features times the size of the first layer, which is 512 + 8 (for the PSQT part), times the size of one weight, which is 2 Byte (16 bit integer). Therefore, multiplying the above number of input features by 520 and by 2 Byte per weight  gives a lower bound of the file size which should be close to the actual size. Neglecting the features of pieces in hand and the minor adjustments due to the merging of king features, this can be simplified to `SIZE >= SQUARES * KING_SQUARES * PIECE_TYPES * 2080` as the size in bytes.
+
+Due to the effect of the overparametrization, variants without royal kings (e.g., antichess) or variants with very constrained kings (e.g., xiangqi) have particularly small NNUE networks in this architecture.
+* For variants without kings the size commonly is around 1 MB or below.
+* For Xiangqi/Janggi with only 9 king squares the size is ~11 MB.
+* For chess-like variants the size is around 50 MB.
+* For variants with large board, many piece types, and/or drops, the size can be up to around 200 MB. E.g., for shogi it is ~150 MB.
