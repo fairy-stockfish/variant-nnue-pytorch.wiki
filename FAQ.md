@@ -17,5 +17,8 @@ Make sure that the pytorch-lightning version is <1.5.0.
 
 #### When loading the generated NNUE network in Fairy-Stockfish, it says `ERROR`
 This can have multiple potential reasons that should be checked:
-* Is the Fairy-Stockfish compatible to the current network? Variants where KING_SQUARES does not equal the number of SQUARES are only supported starting from version 14.0.1. Other variants should be supported from version 14.
+* Is the Fairy-Stockfish version you are using compatible to the current network? Variants where KING_SQUARES does not equal the number of SQUARES are only supported starting from version 14.0.1. Other variants should be supported from version 14.
 * Were the settings in the variant.py correctly defined? You can check the values against what the training data generator prints when setting a variant, and you can also check the file size for plausibility by using the approximate formula `FILE_SIZE_IN_BYTE >= SQUARES * KING_SQUARES * PIECE_TYPES * 2080` (for variants with drops it is slightly bigger). E.g., for Xiangqi `90 * 9 * 7 * 2080 B = 11 MB`.
+* If a variant has a very large NNUE network (>80MB), e.g., due to having many piece types, it can only be loaded with the large-board version even if the variant itself might also work the the normal (8x8) version.
+
+You can also try to load the NNUE network at https://fairy-stockfish-nnue-wasm.vercel.app/ in order to check if it is expected to work with a recent Fairy-Stockfish development version.
