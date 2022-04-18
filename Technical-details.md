@@ -17,4 +17,24 @@ As you might see from this there is no easy rule when this is below 512 bit. You
 
 # Variant NNUE HalfKAv2 architecture
 
-TODO
+## Input features
+
+The Half(K)Av2 architecture in Fairy-Stockfish is based on [HalfKAv2 from official Stockfish](https://github.com/ianfab/variant-nnue-pytorch/blob/master/docs/nnue.md#halfkav2-feature-set) with several generalizations in the feature transformer:
+
+As explained in the aforementioned link, the HalfKAv2 architecture has 64 * 11 input features per king square, i.e., one per piece type (6), color (2), and square (64), but with the two kings merged into one (2*6-1 = 11). In Fairy-Stockfish this is generalized for arbitrary board sizes and number of piece types, so the number of features per king square is `RANKS * FILES * (2 * PIECE_TYPES - 1)`.
+
+On top of that there can be additional features in case a variant uses pieces in hand. If this is the case, for each color and piece type except kings there are an additional `2 * FILES` number of features representing the count of pieces in hand. This choice was made since most drop variants have one pawn-like piece on each file, so even when one side has all pawns in hand (both his and his opponents), then the number equals twice the number of files. E.g., in shogi one can have at most 18 (2\*9) pawns, or in crazyhouse at most 16 (2\*8). So in the example of crazyhouse this adds `2 (colors) * 5 (non-king piece types) * 16 (max hand count)` number of features.
+
+Since not only the number of features for a given king square, but also the number of king squares can vary, this is also taken account of. Usually the number of king squares simply equals the number of squares on the board. However, for variants where the king piece is limited to a certain area of the board, these accessible squares are mapped to a range corresponding to their number. E.g., for Xiangqi the palace has 9 squares, so the number of king squares is 9.
+
+For variants that do not have any king-like piece type that has a constant count of 1, the number of king squares is set to 1. Therefore, this is referred to Half(K)Av2, since in such a case the overparametrization with king squares disappears. One additional modification is required in this scenario, because the optimization of merging the two king feature planes is no longer possible, since they would otherwise be indistinguishable due to the missing overparametrization. Therefore the `RANKS * FILES * (2 * PIECE_TYPES - 1)` features are extended to `RANKS * FILES * (2 * PIECE_TYPES)`.
+
+So overall the number of input features for a given variant is:
+
+`KING_SQUARES * [RANKS * FILES * (NUM_KSQ != 1 ? 2 * PIECE_TYPES - 1 : 2 * PIECE_TYPES) + (2 * FILES) * (2 * NON_KING_PIECE_TYPES)]`
+
+Also see the same calculation in https://github.com/ianfab/variant-nnue-pytorch/blob/master/halfka_v2.py.
+
+## File size
+
+Since the feature transformer weights consume a large part of the size of an NNUE file, the file size can be roughly estimated as the number of input features times the size of the first layer, which is 512 + 8 (for the PSQT part), times the size of one weight, which is 2 Byte (16 bit integer). Therefore, multiplying the above number of input features by 520 and by 2 Byte per weight  gives a lower bound of the file size which should be close to the actual size. Neglecting the features of pieces in hand and the minor adjustments due to the merging of king features, this can be simplified to `SIZE >= SQUARES * KING_SQUARES * PIECE_TYPES * 2080` as the size in bytes.
