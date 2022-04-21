@@ -4,6 +4,14 @@ Since the variant NNUE training code is based on https://github.com/glinscott/nn
 
 For deeper technical insight into the differences between the training data and NNUE networks in Fairy-Stockfish compared to official Stockfish, see https://github.com/ianfab/variant-nnue-pytorch/wiki/Technical-details.
 
+## What you need
+* A CUDA capable GPU: https://developer.nvidia.com/cuda-gpus
+* CUDA: https://developer.nvidia.com/cuda-downloads
+* Training data generator: https://github.com/ianfab/Fairy-Stockfish/tree/tools
+* Training code: https://github.com/ianfab/variant-nnue-pytorch
+
+## Steps
+
 ### Variant choice
 Before starting the training, please check if any of the limitations mentioned in the [FAQ](https://github.com/ianfab/variant-nnue-pytorch/wiki/FAQ#which-variants-are-supported) apply to the variant you want train.
 
@@ -36,8 +44,8 @@ In order to test a trained NNUE network, there are several options depending on 
 ### Upload
 When a trained NNUE network performns well in testing, you can upload it via [this form](https://forms.gle/8Am9LTqXQJo43ps79) to make it available [here](https://drive.google.com/drive/folders/1m5PpiI3Kjzk_ow7F5RkwKnbO0Td-qb9J?usp=sharing). After that, please also update the [list of current strongest NNUE networks](https://github.com/ianfab/Fairy-Stockfish/wiki/List-of-networks), so that others can easily find it.
 
-### Limitations
+## Limitations
 * Both the training data generation tool as well as this repository only support the `bin` format and no `binpack` or `plain` formats.
-* Many of the helper scripts/functionality in the training data generation and this repository are not maintained and likely broken. The essential functionality of generating `bin` training data and using it for NNUE training of HalfKAv2 networks is working though.
+* Many of the helper scripts/functionality in the training data generation and this repository are not maintained and likely broken. The essential functionality of generating `bin` training data and using it for NNUE training of HalfKAv2 networks with the `train.py` and `serialize.py` scripts is working though.
 
 See the [FAQ](https://github.com/ianfab/variant-nnue-pytorch/wiki/FAQ) for more info on supported variants and common pitfalls.
