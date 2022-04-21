@@ -17,6 +17,7 @@ If you want to use an existing NNUE network for training data generation, you ne
 setoption name Use NNUE value pure
 setoption name EvalFile value somevariant-1234567890ab.nnue
 ```
+In case there already is a current best NNUE network for a given variant in the list at https://github.com/ianfab/Fairy-Stockfish/wiki/List-of-networks it is recommended to download that one and use it in training data generation.
 
 ### Settings
 * Since only `bin` format is supported, you need to specify `data_format bin`.
