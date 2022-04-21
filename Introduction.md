@@ -4,16 +4,16 @@ Since the variant NNUE training code is based on https://github.com/glinscott/nn
 
 For deeper technical insight into the differences between the training data and NNUE networks in Fairy-Stockfish compared to official Stockfish, see https://github.com/ianfab/variant-nnue-pytorch/wiki/Technical-details.
 
-### Training data generation
-There is training data generation code based on different engines
-* Fairy-Stockfish (all variants): https://github.com/ianfab/Fairy-Stockfish/tree/tools
-* YaneuraOu (for Shogi): https://github.com/ianfab/YaneuraOu/tree/fairy_bin (includes changes to adapt for Fairy-Stockfish training data format)
-* NewGG (for Xiangqi): https://github.com/ianfab/NewGG/tree/gensfen (work in progress)
+### Variant choice
+Before starting the training, please check if any of the limitations mentioned in the [FAQ](https://github.com/ianfab/variant-nnue-pytorch/wiki/FAQ#which-variants-are-supported) apply to the variant you want train.
 
-See https://github.com/ianfab/variant-nnue-pytorch/wiki/Training-data-generation for more details.
+### Training data generation
+The first step in the training of NNUE networks is the generation of training data. The training data generator code is based on Fairy-Stockfish and is available at https://github.com/ianfab/Fairy-Stockfish/tree/tools. Building the training data generator code from source works the same way as [compiling Fairy-Stockfish](https://github.com/ianfab/Fairy-Stockfish/wiki/Compiling-Fairy-Stockfish).
+
+See https://github.com/ianfab/variant-nnue-pytorch/wiki/Training-data-generation for more details on training data generation.
 
 ### NNUE training
-In order to run NNUE training for specific variants, the code requires minor adjustments to specify board size, piece types, etc. The reason for that is that the training code is variant-agnostic and other than those minor adaptations has no knowledge of the rules of the variants. See the [branches for specific variants](https://github.com/ianfab/variant-nnue-pytorch/branches) in order to identify the typical required changes. The [changes for minishogi](https://github.com/ianfab/variant-nnue-pytorch/commit/fbcf10e4695c22adcf1cf98de00ce2bafa37dc93) are a good example. The training data generator also prints the recommended training code changes when setting a variant using the `UCI_Variant`.
+In order to run NNUE training for specific variants, the code requires minor adjustments to specify board size, piece types, etc. The reason for that is that the training code is variant-agnostic and other than those minor adaptations has no knowledge of the rules of the variants. The training data generator prints the recommended training code changes when setting a variant using the `UCI_Variant`, you just need to double-check
 * [lib/nnue_training_data_formats.h](https://github.com/ianfab/variant-nnue-pytorch/blob/master/lib/nnue_training_data_formats.h#L57-L62): Change the below defines as needed. The `PIECE_COUNT` is the maximum number of pieces on the board. The `KING_SQUARES` needs to be changed to 9 for Xiangqi/Janggi and to 1 for variants without kings. Remember to always recompile the training data loader after updating this file (https://github.com/ianfab/variant-nnue-pytorch#build-the-fast-dataloader).
 ```
 #define FILES 8
