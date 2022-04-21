@@ -1,3 +1,5 @@
+Code: https://github.com/ianfab/variant-nnue-pytorch
+
 ### Training example
 The training command works the same as for the official trainer, e.g.,
 ```
