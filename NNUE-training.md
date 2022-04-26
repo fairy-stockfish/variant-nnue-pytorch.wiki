@@ -1,5 +1,36 @@
 Code: https://github.com/ianfab/variant-nnue-pytorch
 
+### Code changes
+The training data generator prints the required code changes for the training code when setting a given variant with `setoption name UCI_Variant value yourvariantname`. Just check out a new branch with git and apply the changes for a given variant there. Usually you should simply rely on what the training data generator prints, so you likely won't need to manually change the values but just copy and paste the code fragments to the corresponding place in the code. These are the code fragments that need to be replaced:
+* [lib/nnue_training_data_formats.h](https://github.com/ianfab/variant-nnue-pytorch/blob/master/lib/nnue_training_data_formats.h#L57-L62): The `PIECE_COUNT` is the maximum number of pieces on the board. The `KING_SQUARES` needs to be changed to 9 for Xiangqi/Janggi and to 1 for variants without kings. Remember to always recompile the training data loader after updating this file (https://github.com/ianfab/variant-nnue-pytorch#build-the-fast-dataloader).
+```
+#define FILES 8
+#define RANKS 8
+#define PIECE_TYPES 6
+#define PIECE_COUNT 32
+#define POCKETS false
+#define KING_SQUARES FILES * RANKS
+```
+* [variant.py](https://github.com/ianfab/variant-nnue-pytorch/blob/master/variant.py): Similar updates are required here, and in addition to that the initial guesses for piece values need to be defined. This file defines the architecture of the input layer for the variant NNUE network that will be trained.
+```
+RANKS = 8
+FILES = 8
+SQUARES = RANKS * FILES
+KING_SQUARES = RANKS * FILES
+PIECE_TYPES = 6
+PIECES = 2 * PIECE_TYPES
+USE_POCKETS = False
+POCKETS = 2 * FILES if USE_POCKETS else 0
+
+PIECE_VALUES = {
+    1 : 126,
+    2 : 781,
+    3 : 825,
+    4 : 1276,
+    5 : 2538,
+}
+```
+
 ### Training example
 The training command works the same as for the official trainer, e.g.,
 ```
