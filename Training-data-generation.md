@@ -7,9 +7,7 @@ There is training data generation code based on different engines
 Except for Shogi the Fairy-Stockfish based training data generator should be used.
 
 ## Training data generation using Fairy-Stockfish
-Training data generator: https://github.com/ianfab/variant-nnue-tools
-
-Compilation guide: https://github.com/ianfab/Fairy-Stockfish/wiki/Compiling-Fairy-Stockfish
+Training data generator: https://github.com/ianfab/variant-nnue-tools/releases
 ### Example
 ```
 uci
