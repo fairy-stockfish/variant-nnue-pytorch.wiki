@@ -1,7 +1,7 @@
 Code: https://github.com/ianfab/variant-nnue-pytorch
 
 ### Code changes
-The training data generator prints the required code changes for the training code when setting a given variant with `setoption name UCI_Variant value yourvariantname`. Just check out a new branch with git and apply the changes for a given variant there. Usually you should simply rely on what the training data generator prints, so you likely won't need to manually change the values but just copy and paste the code fragments to the corresponding place in the code. These are the code fragments that need to be replaced:
+The training data generator prints the required code changes for the training code when setting a given variant with `setoption name UCI_Variant value yourvariantname`. Just check out a new branch in the variant-nnue-pytorch repository with git and apply the changes for a given variant there. Usually you should simply rely on what the training data generator prints, so you likely won't need to manually change the values but just copy and paste the code fragments to the corresponding place in the code. These are the code fragments that need to be replaced:
 * [lib/nnue_training_data_formats.h](https://github.com/ianfab/variant-nnue-pytorch/blob/master/lib/nnue_training_data_formats.h#L57-L62): The `PIECE_COUNT` is the maximum number of pieces on the board. The `KING_SQUARES` needs to be changed to 9 for Xiangqi/Janggi and to 1 for variants without kings. Remember to always recompile the training data loader after updating this file (https://github.com/ianfab/variant-nnue-pytorch#build-the-fast-dataloader).
 ```
 #define FILES 8
@@ -31,6 +31,17 @@ PIECE_VALUES = {
 }
 ```
 
+### Resume from existing NNUE net
+If you (optionally) want to continue training from an existing network, you need to first serialize it:
+```
+python serialize.py --features='HalfKAv2' somevariantnet.nnue startingpointfortraining.pt
+```
+
+Then, when running the training, you need to specify the serialized network as input to resume from:
+```
+python train.py --resume-from-model startingpointfortraining.pt ...(rest of command as below)
+```
+
 ### Training example
 The training command works the same as for the official trainer, e.g.,
 ```
@@ -38,17 +49,6 @@ python train.py --threads 1 --num-workers 1 --gpus 1 --max_epochs 10 training_da
 ```
 
 * `--max_epochs`: number of epochs for training. One epoch is 20M positions, so choose the number of epochs according to the amount of training data. E.g., for 200M positions in the `training_data.bin` file `--max_epochs` should be 10 (or slightly above).
-
-### Resume from existing NNUE net
-If you want to continue training from an existing network, you need to first serialize it:
-```
-python serialize.py --features='HalfKAv2' somevariantnet.nnue startingpointfortraining.pt
-```
-
-Then, when running the training, you need to specify the serialized network as input to resume from:
-```
-python train.py --resume-from-model startingpointfortraining.pt ...
-```
 
 ### Converting a training checkpoint to NNUE file
 ```
