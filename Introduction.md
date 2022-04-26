@@ -16,7 +16,7 @@ For deeper technical insight into the differences between the training data and 
 Before starting the training, please check if any of the limitations mentioned in the [FAQ](https://github.com/ianfab/variant-nnue-pytorch/wiki/FAQ#which-variants-are-supported) apply to the variant you want train.
 
 ### Training data generation
-The first step in the training of NNUE networks is the generation of training data. The training data generator code is based on Fairy-Stockfish and is available at https://github.com/ianfab/variant-nnue-tools. Building the training data generator code from source works the same way as [compiling Fairy-Stockfish](https://github.com/ianfab/Fairy-Stockfish/wiki/Compiling-Fairy-Stockfish).
+The first step in the training of NNUE networks is the generation of training data. The training data generator code is based on Fairy-Stockfish and is available at https://github.com/ianfab/variant-nnue-tools. You can download it from the [releases](https://github.com/ianfab/variant-nnue-tools/releases). Alternatively, building the training data generator code yourself from source works the same way as [compiling Fairy-Stockfish](https://github.com/ianfab/Fairy-Stockfish/wiki/Compiling-Fairy-Stockfish).
 
 See https://github.com/ianfab/variant-nnue-pytorch/wiki/Training-data-generation for more details on training data generation.
 
