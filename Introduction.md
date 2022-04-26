@@ -7,7 +7,7 @@ For deeper technical insight into the differences between the training data and 
 ## What you need
 * A CUDA capable GPU: https://developer.nvidia.com/cuda-gpus
 * CUDA: https://developer.nvidia.com/cuda-downloads
-* Training data generator: https://github.com/ianfab/Fairy-Stockfish/tree/tools
+* Training data generator: https://github.com/ianfab/variant-nnue-tools
 * Training code: https://github.com/ianfab/variant-nnue-pytorch
 
 ## Steps
