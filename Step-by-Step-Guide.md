@@ -34,3 +34,11 @@ https://github.com/ianfab/variant-nnue-pytorch/wiki/NNUE-training#resume-from-ex
 https://github.com/ianfab/variant-nnue-pytorch/wiki/NNUE-training#training-example
 ## 12. Convert checkpoint to NNUE network
 https://github.com/ianfab/variant-nnue-pytorch/wiki/NNUE-training#converting-a-training-checkpoint-to-nnue-file
+
+Now you finally generated your first own NNUE network.
+## 13. Validate (optional)
+If you are doing the training for the first time, you likely want to first validate if the generated NNUE file really works. For that, e.g., load it at https://fairy-stockfish-nnue-wasm.vercel.app/ under the `nnue file`. If it reports an `ERROR` please check again if your definition in `variant.py` fits to the variant you wanted to train.
+## 14. Test playing strength
+Depending on the variant there are different options how to compare playing strength to the previous best NNUE network. One option that works for all variants is https://github.com/ianfab/variantfishtest.
+## 15. Upload
+If testing shows that your NNUE network performs well, please upload it at https://forms.gle/8Am9LTqXQJo43ps79 in order to share it with others. It will automatically be made available at https://drive.google.com/drive/folders/1m5PpiI3Kjzk_ow7F5RkwKnbO0Td-qb9J?usp=sharing then. The file name will be derived from the variant name and the value you added for the SHA256.
