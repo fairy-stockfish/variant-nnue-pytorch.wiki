@@ -2,7 +2,6 @@
 There is training data generation code based on different engines
 * Fairy-Stockfish (all variants): https://github.com/ianfab/variant-nnue-tools
 * YaneuraOu (for Shogi): https://github.com/ianfab/YaneuraOu/tree/fairy_bin (includes changes to adapt for Fairy-Stockfish training data format)
-* NewGG (for Xiangqi): https://github.com/ianfab/NewGG/tree/gensfen (work in progress)
 
 Except for Shogi the Fairy-Stockfish based training data generator should be used.
 
