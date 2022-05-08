@@ -8,16 +8,18 @@ Except for Shogi the Fairy-Stockfish based training data generator should be use
 ## Training data generation using Fairy-Stockfish
 Training data generator: https://github.com/ianfab/variant-nnue-tools/releases
 ### Example
+please type these command in training_data_generator line by line:
 ```
 uci
 setoption name Use NNUE value false
 setoption name Threads value 8
 setoption name Hash value 2048
-setoption name UCI_Variant value extinction
+setoption name UCI_Variant value your_variant
 isready
-generate_training_data depth 2 count 10000000 random_multi_pv 4 random_multi_pv_diff 100 random_move_count 8 random_move_max_ply 20 write_min_ply 5 eval_limit 10000 set_recommended_uci_options data_format bin output_file_name extinction.bin
+generate_training_data depth 2 count 10000000 random_multi_pv 4 random_multi_pv_diff 100 random_move_count 8 random_move_max_ply 20 write_min_ply 5 eval_limit 10000 set_recommended_uci_options data_format bin output_file_name your_varient.bin
 quit
 ```
+Please change `your_variant` to the variant you want to train. e.g. `xiangqi`. 
 
 If you want to use an existing NNUE network for training data generation, you need to change `Use NNUE` to `pure` and set the `EvalFile`, e.g., something like
 ```
