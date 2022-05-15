@@ -16,7 +16,7 @@ setoption name Threads value 8
 setoption name Hash value 2048
 setoption name UCI_Variant value your_variant
 isready
-generate_training_data depth 2 count 10000000 random_multi_pv 4 random_multi_pv_diff 100 random_move_count 8 random_move_max_ply 20 write_min_ply 5 eval_limit 10000 set_recommended_uci_options data_format bin output_file_name your_varient.bin
+generate_training_data depth 2 count 10000000 random_multi_pv 4 random_multi_pv_diff 100 random_move_count 8 random_move_max_ply 20 write_min_ply 5 eval_limit 10000 set_recommended_uci_options data_format bin output_file_name your_variant.bin
 quit
 ```
 Please change `your_variant` to the variant you want to train. e.g. `xiangqi`. 
