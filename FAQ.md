@@ -28,3 +28,6 @@ This can have multiple potential reasons that should be checked:
 * If a variant has a very large NNUE network (>80MB), e.g., due to having many piece types, it can only be loaded with the large-board version even if the variant itself might also work the the normal (8x8) version.
 
 You can also try to load the NNUE network at https://fairy-stockfish-nnue-wasm.vercel.app/ in order to check if it is expected to work with a recent Fairy-Stockfish development version.
+
+#### "nmake" is not found when compiling data loader
+On Windows install VisualStudio in order to make `nmake` available.
