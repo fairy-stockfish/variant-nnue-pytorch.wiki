@@ -34,7 +34,7 @@ In order to test a trained NNUE network, there are several options depending on 
 * [fairyfishtest](https://github.com/ianfab/fairyfishtest) is another python script similar to variantfishtest and also can be used for all variants supported by Fairy-Stockfish. It is mainly used for testing four-player variants like bughouse.
 
 ### Upload
-When a trained NNUE network performns well in testing, you can upload it via [this form](https://forms.gle/8Am9LTqXQJo43ps79) to make it available [here](https://drive.google.com/drive/folders/1m5PpiI3Kjzk_ow7F5RkwKnbO0Td-qb9J?usp=sharing). After that, please also update the [list of current strongest NNUE networks](https://github.com/ianfab/Fairy-Stockfish/wiki/List-of-networks), so that others can easily find it.
+When a trained NNUE network performns well in testing, you can upload it via [this form](https://forms.gle/8Am9LTqXQJo43ps79) to make it available [here](https://drive.google.com/drive/folders/1m5PpiI3Kjzk_ow7F5RkwKnbO0Td-qb9J?usp=sharing). After that, please also update the [list of current strongest NNUE networks](https://fairy-stockfish.github.io/nnue/#current-best-nnue-networks) by raising a pull request against the [NNUE page in the website repository](https://github.com/fairy-stockfish/fairy-stockfish.github.io/blob/main/nnue.markdown#current-best-nnue-networks), so that others can easily find the network you trained.
 
 ## Limitations
 * Both the training data generation tool as well as this repository only support the `bin` format and no `binpack` or `plain` formats.
