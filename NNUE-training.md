@@ -10,6 +10,7 @@ The training data generator prints the required code changes for the training co
 #define PIECE_COUNT 32
 #define POCKETS false
 #define KING_SQUARES FILES * RANKS
+#define DATA_SIZE 512
 ```
 * [variant.py](https://github.com/ianfab/variant-nnue-pytorch/blob/master/variant.py): Similar updates are required here, and in addition to that the initial guesses for piece values need to be defined. This file defines the architecture of the input layer for the variant NNUE network that will be trained.
 ```
