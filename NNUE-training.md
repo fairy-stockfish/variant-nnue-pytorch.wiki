@@ -40,7 +40,7 @@ python serialize.py --features='HalfKAv2' somevariantnet.nnue startingpointfortr
 
 Then, when running the training, you need to specify the serialized network as input to resume from:
 ```
-python train.py --resume-from-model startingpointfortraining.pt ...(rest of command as below)
+python train.py --resume-from-model startingpointfortraining.pt --threads 1 --num-workers 1 --gpus 1 --max_epochs 10 training_data.bin validation_data.bin
 ```
 
 ### Training example
