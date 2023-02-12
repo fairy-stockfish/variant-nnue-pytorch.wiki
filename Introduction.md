@@ -2,7 +2,7 @@ If you are new to NNUE, you might want to start reading about NNUE itself in the
 
 Since the variant NNUE training code is based on https://github.com/glinscott/nnue-pytorch, you can also have a look at its documentation, e.g., [its wiki](https://github.com/glinscott/nnue-pytorch/wiki), for additional information. However, keep in mind that official Stockfish already switched to different architectures, so architecture related information might not apply here, since Fairy-Stockfish still uses a HalfKAv2 based NNUE architecture. Furthermore Fairy-Stockfish uses a generalized `bin` training data format (with 512 instead of 256 bit) incompatible with the official Stockfish trainer.
 
-For deeper technical insight into the differences between the training data and NNUE networks in Fairy-Stockfish compared to official Stockfish, see the [technical details](../Technical-details).
+For deeper technical insight into the differences between the training data and NNUE networks in Fairy-Stockfish compared to official Stockfish, see the [technical details](./Technical-details).
 
 ## What you need
 * A CUDA capable GPU: https://developer.nvidia.com/cuda-gpus
@@ -18,7 +18,7 @@ Before starting the training, please check if any of the limitations mentioned i
 ### Training data generation
 The first step in the training of NNUE networks is the generation of training data. The training data generator code is based on Fairy-Stockfish and is available at https://github.com/ianfab/variant-nnue-tools. You can download it from the [releases](https://github.com/ianfab/variant-nnue-tools/releases). Alternatively, building the training data generator code yourself from source works the same way as [compiling Fairy-Stockfish](https://github.com/ianfab/Fairy-Stockfish/wiki/Compiling-Fairy-Stockfish).
 
-See the page on [training data generation](../Training-data-generation) in this wiki for more details.
+See the page on [training data generation](./Training-data-generation) in this wiki for more details.
 
 ### NNUE training
 In order to run NNUE training for specific variants, the code requires minor adjustments to specify board size, piece types, etc. The reason for that is that the training code is variant-agnostic and other than those minor adaptations has no knowledge of the rules of the variants. The training data generator prints the recommended training code changes when setting a variant using the `UCI_Variant`, you just need to apply these changes to the [lib/nnue_training_data_formats.h](../../blob/master/lib/nnue_training_data_formats.h#L57-L62) and [variant.py](../../blob/master/variant.py) files in the training code.
