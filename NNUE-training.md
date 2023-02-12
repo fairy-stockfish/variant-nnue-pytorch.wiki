@@ -2,7 +2,7 @@ Code: https://github.com/fairy-stockfish/variant-nnue-pytorch
 
 ### Code changes
 The training data generator prints the required code changes for the training code when setting a given variant with `setoption name UCI_Variant value yourvariantname`. Just check out a new branch in the variant-nnue-pytorch repository with git and apply the changes for a given variant there. Usually you should simply rely on what the training data generator prints, so you likely won't need to manually change the values but just copy and paste the code fragments to the corresponding place in the code. These are the code fragments that need to be replaced:
-* [lib/nnue_training_data_formats.h](../../blob/master/lib/nnue_training_data_formats.h#L57-L63): The `PIECE_COUNT` is the maximum number of pieces on the board. The `KING_SQUARES` needs to be changed to 9 for Xiangqi/Janggi and to 1 for variants without kings. Remember to always [recompile the training data loader](../../#build-the-fast-dataloader) after updating this file.
+* [lib/nnue_training_data_formats.h](../blob/master/lib/nnue_training_data_formats.h#L57-L63): The `PIECE_COUNT` is the maximum number of pieces on the board. The `KING_SQUARES` needs to be changed to 9 for Xiangqi/Janggi and to 1 for variants without kings. Remember to always [recompile the training data loader](../#build-the-fast-dataloader) after updating this file.
 ```
 #define FILES 8
 #define RANKS 8
@@ -12,7 +12,7 @@ The training data generator prints the required code changes for the training co
 #define KING_SQUARES FILES * RANKS
 #define DATA_SIZE 512
 ```
-* [variant.py](../../blob/master/variant.py): Similar updates are required here, and in addition to that the initial guesses for piece values need to be defined. This file defines the architecture of the input layer for the variant NNUE network that will be trained.
+* [variant.py](../blob/master/variant.py): Similar updates are required here, and in addition to that the initial guesses for piece values need to be defined. This file defines the architecture of the input layer for the variant NNUE network that will be trained.
 ```
 RANKS = 8
 FILES = 8
