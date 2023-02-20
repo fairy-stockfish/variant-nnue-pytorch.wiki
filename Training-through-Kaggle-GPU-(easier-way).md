@@ -1,4 +1,4 @@
-For those who don't have CUDA capable GPU, or having problems setting up python environment, Kaggle might be a good alternative choice. As CUDA, Pytorch and the essential environment are built-in by default, one can easily follow the instructions to train NNUE.
+If you don't have a GPU that can handle CUDA, or if you're having trouble setting up your Python environment, Kaggle could be a good option for you. The reason being that CUDA, PyTorch, and the necessary environment are already included by default, so you can easily follow the instructions to train NNUE.
 
 Notebook: https://www.kaggle.com/fabianfichter/variant-nnue-demo
 
