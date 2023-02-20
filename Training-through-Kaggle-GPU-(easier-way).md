@@ -33,6 +33,11 @@ See [Kaggle Docs](https://www.kaggle.com/docs) for further information.
 
 <img decoding = "async" src="https://user-images.githubusercontent.com/99171663/220140179-bcc4f81f-5a99-4368-80b8-4a4bd17e79cb.png" width = "60%" > 
 
+in my case , it would be 
+```bash
+!git clone https://github.com/NelloHo/variant-nnue-pytorch
+```
+
 ## 7. change the fifth command into <br>
 ```bash
 !cd variant-nnue-pytorch && python train.py --gpus 1 --max_epochs 10 location_of_your_data location_of_your_data 
