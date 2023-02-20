@@ -75,3 +75,4 @@ Kaggle will update it's packages once in a while. Make sure you change the envir
 
 ![image](https://user-images.githubusercontent.com/99171663/220150806-860c9893-94eb-4ef8-a53c-7e874b7af1b9.png)
 
+also, make sure you've turned on the GPU.
