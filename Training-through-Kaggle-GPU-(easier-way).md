@@ -30,13 +30,9 @@ See [Kaggle Docs](https://www.kaggle.com/docs) for further information.
 
 
 ## 6. change the repository in the secound command into your own fork
-
-<img decoding = "async" src="https://user-images.githubusercontent.com/99171663/220140179-bcc4f81f-5a99-4368-80b8-4a4bd17e79cb.png" width = "60%" > 
-
 in my case , it would be 
-```bash
-!git clone https://github.com/NelloHo/variant-nnue-pytorch
-```
+
+<img decoding = "async" src="https://user-images.githubusercontent.com/99171663/220162516-57491455-1c40-4fa5-86ec-db2692c1e33a.png" width = "60%" > 
 
 ## 7. change the fifth command into <br>
 ```bash
