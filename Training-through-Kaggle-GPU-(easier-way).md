@@ -24,7 +24,7 @@ See [Kaggle Docs](https://www.kaggle.com/docs) for further information.
 <img decoding = "async" src="https://user-images.githubusercontent.com/99171663/220139038-97879730-a480-4987-860e-2f68430a337c.png" width = "40%" > 
 
 ## 5. add training data (sidebar -> add data -> your data) <br>
-   you should see it under **Inputs**
+   you should see it under **Input**
 
 <img decoding = "async" src="https://user-images.githubusercontent.com/99171663/220141208-27e8ae42-c1b2-475c-81e5-45921fd092e8.png" width = "60%" > 
 
