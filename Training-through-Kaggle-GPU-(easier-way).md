@@ -48,6 +48,8 @@ in my case , it's <br>
 ```
 you can copy the location by simply clicking on the copy botton next to your training data
 
+for more information about the parameters, see https://github.com/fairy-stockfish/variant-nnue-pytorch/wiki/NNUE-training#training-example.
+
 ## 8. run all the cells.
 
 # Result
