@@ -3,7 +3,7 @@ For those who don't have CUDA capable GPU, or having problems setting up python 
 Notebook: https://www.kaggle.com/fabianfichter/variant-nnue-demo
 
 # What is Kaggle ?
-Kaggle is a crowd-sourced platform for data scientists to solve their problems. Provided by Google, they offer free GUP quota to anyone (30 hr/week), which is quite enough for NNUE training. Before you proceed, you must register a Kaggle account first.
+Kaggle is a crowd-sourced platform for data scientists to solve their problems. Provided by Google, they offer free GUP quota to everyone (30 hr/week), which is quite enough for NNUE training. Before you proceed, you must register a Kaggle account first.
 
 See [Kaggle Docs](https://www.kaggle.com/docs) for further information.
 
