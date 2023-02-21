@@ -21,6 +21,11 @@ quit
 ```
 Please change `your_variant` to the variant you want to train. e.g. `xiangqi`. 
 
+If the variant isn't built-in by default, you'll have to load variants.ini first:
+```
+setoption name VariantPath value location_of_variants.ini
+```
+
 If you want to use an existing NNUE network for training data generation, you need to change `Use NNUE` to `pure` and set the `EvalFile`, e.g., something like
 ```
 setoption name Use NNUE value pure
