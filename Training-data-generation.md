@@ -1,12 +1,12 @@
 ## Overview
 There is training data generation code based on different engines
-* Fairy-Stockfish (all variants): https://github.com/ianfab/variant-nnue-tools
+* Fairy-Stockfish (all variants): https://github.com/fairy-stockfish/variant-nnue-tools
 * YaneuraOu (for Shogi): https://github.com/ianfab/YaneuraOu/tree/fairy_bin (includes changes to adapt for Fairy-Stockfish training data format)
 
 Except for Shogi the Fairy-Stockfish based training data generator should be used.
 
 ## Training data generation using Fairy-Stockfish
-Training data generator: https://github.com/ianfab/variant-nnue-tools/releases
+Training data generator: https://github.com/fairy-stockfish/variant-nnue-tools/releases
 ### Example
 please type these command in training_data_generator line by line:
 ```
@@ -47,7 +47,7 @@ rbna1abnr/4k4/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/4K4/RNBA1ABNR w - - 0 1
 * If you want to train variants with particularly many pieces on the board (like >50) or in the pockets (>=32), you should compile the training data generator with `largeboards=yes`. Also see the [data format](./Technical-details#training-data-format) for technical details on the limits.
 * if you want to quit during the generating process, simply close the executable, and the data will be stored in the `.bin` file. If you want to continue a generation, run the same command as previous time. The new data will be added to the old file.
 ### Generating data from old HalfKP networks (deprecated)
-If you want to use an old HalfKP NNUE network to start generating training data, you can use the old generator code at https://github.com/ianfab/variant-nnue. However, since the training data format was changed in the meantime, this will only work with older versions of the trainer, the latest compatible version should be https://github.com/ianfab/variant-nnue-pytorch/tree/91c302941acb131fbabb441dd6ced992ec04dfcb. Also the syntax for the training data generation command looks slightly different. An example is:
+If you want to use an old HalfKP NNUE network to start generating training data, you can use the old generator code at https://github.com/fairy-stockfish/variant-nnue. However, since the training data format was changed in the meantime, this will only work with older versions of the trainer, the latest compatible version should be https://github.com/fairy-stockfish/variant-nnue-pytorch/tree/91c302941acb131fbabb441dd6ced992ec04dfcb. Also the syntax for the training data generation command looks slightly different. An example is:
 ```
 gensfen depth 2 loop 100000000 random_multi_pv 4 random_multi_pv_diff 100 random_move_count 8 random_move_maxply 20 write_minply 5 write_maxply 200 eval_limit 10000 set_recommended_uci_options sfen_format bin output_file_name extinction.bin
 ```

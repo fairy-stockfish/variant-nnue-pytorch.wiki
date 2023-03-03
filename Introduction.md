@@ -1,4 +1,4 @@
-If you are new to NNUE, you might want to start reading about NNUE itself in the [Fairy-Stockfish wiki](https://github.com/ianfab/Fairy-Stockfish/wiki/NNUE).
+If you are new to NNUE, you might want to start reading about NNUE itself in the [Fairy-Stockfish wiki](https://github.com/fairy-stockfish/Fairy-Stockfish/wiki/NNUE).
 
 Since the variant NNUE training code is based on https://github.com/glinscott/nnue-pytorch, you can also have a look at its documentation, e.g., [its wiki](https://github.com/glinscott/nnue-pytorch/wiki), for additional information. However, keep in mind that official Stockfish already switched to different architectures, so architecture related information might not apply here, since Fairy-Stockfish still uses a HalfKAv2 based NNUE architecture. Furthermore Fairy-Stockfish uses a generalized `bin` training data format (with 512 instead of 256 bit) incompatible with the official Stockfish trainer.
 
@@ -16,7 +16,7 @@ For deeper technical insight into the differences between the training data and 
 Before starting the training, please check if any of the limitations mentioned in the [FAQ](./FAQ#which-variants-are-supported) apply to the variant you want train.
 
 ### Training data generation
-The first step in the training of NNUE networks is the generation of training data. The training data generator code is based on Fairy-Stockfish and is available at https://github.com/ianfab/variant-nnue-tools. You can download it from the [releases](https://github.com/ianfab/variant-nnue-tools/releases). Alternatively, building the training data generator code yourself from source works the same way as [compiling Fairy-Stockfish](https://github.com/ianfab/Fairy-Stockfish/wiki/Compiling-Fairy-Stockfish).
+The first step in the training of NNUE networks is the generation of training data. The training data generator code is based on Fairy-Stockfish and is available at https://github.com/fairy-stockfish/variant-nnue-tools. You can download it from the [releases](https://github.com/fairy-stockfish/variant-nnue-tools/releases). Alternatively, building the training data generator code yourself from source works the same way as [compiling Fairy-Stockfish](https://github.com/fairy-stockfish/Fairy-Stockfish/wiki/Compiling-Fairy-Stockfish).
 
 See the page on [training data generation](./Training-data-generation) in this wiki for more details.
 
@@ -37,7 +37,7 @@ for detailed usage of Kaggle notebook, see [Training through Kaggle GPU](https:/
 In order to test a trained NNUE network, there are several options depending on the variant.
 * [cutechess](https://github.com/cutechess/cutechess) is both available as a GUI and a command line client and can run engine matches for a large number of variants.
 * [variantfishtest](https://github.com/ianfab/variantfishtest) is a simple variant-agnostic testing script that can be used for testing of arbitrary variants in Fairy-Stockfish.
-* [fairyfishtest](https://github.com/ianfab/fairyfishtest) is another python script similar to variantfishtest and also can be used for all variants supported by Fairy-Stockfish. It is mainly used for testing four-player variants like bughouse.
+* [fairyfishtest](https://github.com/fairy-stockfish/fairyfishtest) is another python script similar to variantfishtest and also can be used for all variants supported by Fairy-Stockfish. It is mainly used for testing four-player variants like bughouse.
 
 ### Upload
 When a trained NNUE network performns well in testing, you can upload it via [this form](https://forms.gle/8Am9LTqXQJo43ps79) to make it available [here](https://drive.google.com/drive/folders/1m5PpiI3Kjzk_ow7F5RkwKnbO0Td-qb9J?usp=sharing). After that, please also update the [list of current strongest NNUE networks](https://fairy-stockfish.github.io/nnue/#current-best-nnue-networks) by raising a pull request against the [NNUE page in the website repository](https://github.com/fairy-stockfish/fairy-stockfish.github.io/blob/main/nnue.markdown#current-best-nnue-networks), so that others can easily find the network you trained.

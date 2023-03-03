@@ -19,7 +19,7 @@ As you might see from this there is no easy rule when this is below 512 bit. You
 
 ## Input features
 
-The Half(K)Av2 architecture in Fairy-Stockfish is based on [HalfKAv2 from official Stockfish](https://github.com/ianfab/variant-nnue-pytorch/blob/master/docs/nnue.md#halfkav2-feature-set) with several generalizations in the feature transformer as described below.
+The Half(K)Av2 architecture in Fairy-Stockfish is based on [HalfKAv2 from official Stockfish](https://github.com/fairy-stockfish/variant-nnue-pytorch/blob/master/docs/nnue.md#halfkav2-feature-set) with several generalizations in the feature transformer as described below.
 
 As explained in the aforementioned link, the HalfKAv2 architecture has 64 * 11 input features per king square, i.e., one per piece type (6), color (2), and square (64), but with the two kings merged into one (therefore only 2*6-1 = 11). In Fairy-Stockfish this is generalized for arbitrary board sizes and number of piece types, so the number of features per king square is `RANKS * FILES * (2 * PIECE_TYPES - 1)`.
 
@@ -33,7 +33,7 @@ So overall the number of input features for a given variant is:
 
 `INPUT_FEATURES = KING_SQUARES * [RANKS * FILES * (KING_SQUARES != 1 ? 2 * PIECE_TYPES - 1 : 2 * PIECE_TYPES) + (DROPS ? (2 * FILES) * (2 * NON_KING_PIECE_TYPES) : 0)]`
 
-Also see the same calculation in https://github.com/ianfab/variant-nnue-pytorch/blob/master/halfka_v2.py.
+Also see the same calculation in https://github.com/fairy-stockfish/variant-nnue-pytorch/blob/master/halfka_v2.py.
 
 ## File size
 
