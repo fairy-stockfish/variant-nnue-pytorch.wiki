@@ -15,6 +15,9 @@ These limitations are mainly for pragmatic reasons in order to avoid an unnecess
 #### TypeError: init() got an unexpected keyword argument 'period'
 Make sure that the pytorch-lightning version is <1.5.0.
 
+#### Assertion failed: bits <= 6
+Please check whether you applied [[NNUE-training#code-changes]] correctly, especially that the `DATA_SIZE` is consistent with what the data generator prints when setting the variant. If you compiled with `largedata=yes` it should be 1024, else 512.
+
 #### Training data generation is very slow for drop variants
 This is a known performance issue and likely due to the slow move generation and large branching factor in drop variants.
 
