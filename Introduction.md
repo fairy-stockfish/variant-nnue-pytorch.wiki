@@ -31,7 +31,7 @@ There are demos for running the training online using Kaggle or Colab, see
 * https://www.kaggle.com/fabianfichter/variant-nnue-demo
 * https://colab.research.google.com/drive/1ve1Q807qAki7m7k4ZG17oP48wORFhbQZ?usp=sharing
 
-for detailed usage of Kaggle notebook, see [Training through Kaggle GPU](https://github.com/fairy-stockfish/variant-nnue-pytorch/wiki/Training-through-Kaggle-GPU-(easier-way)) section.
+for detailed usage of Kaggle notebook, see [Training through Kaggle GPU](https://github.com/fairy-stockfish/variant-nnue-pytorch/wiki/Training-through-Kaggle-GPU) section.
 
 ### Testing
 In order to test a trained NNUE network, there are several options depending on the variant.
