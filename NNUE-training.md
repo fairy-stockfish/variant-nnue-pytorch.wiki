@@ -48,7 +48,7 @@ python train.py --resume-from-model startingpointfortraining.pt --threads 1 --nu
 ```
 
 ### Training example
-The training command works the same as for the official trainer, e.g.,
+Depending on whether you want to continue from an existing NN or train from scratch, use the training command with or without `--resume-from-model`.
 ```
 python train.py --threads 1 --num-workers 1 --gpus 1 --max_epochs 10 training_data.bin validation_data.bin
 ```
@@ -57,6 +57,8 @@ python train.py --threads 1 --num-workers 1 --gpus 1 --max_epochs 10 training_da
 * The ```validation_data.bin``` is optional. If you don't have it, simply replace it with ```traning_data.bin```
 
 ### Converting a training checkpoint to NNUE file
+In order to make the trained model usable by the engine convert it to NNUE format using, e.g.,
 ```
 python serialize.py logs/default/version_0/checkpoints/last.ckpt yourvariant.nnue
 ```
+Make sure to select the correct checkpoint file from the run and epoch you want to convert. Now you should be able to [use the NNUE in the engine](https://github.com/fairy-stockfish/Fairy-Stockfish/wiki/NNUE#how-to-use-it).
