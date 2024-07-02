@@ -2,7 +2,7 @@
 * A CUDA capable GPU: https://developer.nvidia.com/cuda-gpus
 * CUDA: https://developer.nvidia.com/cuda-downloads
 * Training code: https://github.com/fairy-stockfish/variant-nnue-pytorch
-* Training data from the previous step
+* Training data (.bin) from the previous step
 
 ### Code changes
 The training data generator prints the required code changes for the training code when setting a given variant with `setoption name UCI_Variant value yourvariantname`. Just check out a new branch in the variant-nnue-pytorch repository with git and apply the changes for a given variant there. Usually you should simply rely on what the training data generator prints, so you likely won't need to manually change the values but just copy and paste the code fragments to the corresponding place in the code. These are the code fragments that need to be replaced:
