@@ -12,7 +12,7 @@ If you aren't sure, use `fairy-stockfish-tools-largeboard_x86-64.exe`.
 ## 4. Generate training data
 https://github.com/fairy-stockfish/variant-nnue-pytorch/wiki/Training-data-generation#training-data-generation-using-fairy-stockfish
 ## 5. Install git (optional)
-## 6. Clone training data generator
+## 6. Clone trainer
 If you installed git, download the training code with
 ```
 git clone https://github.com/fairy-stockfish/variant-nnue-pytorch.git
