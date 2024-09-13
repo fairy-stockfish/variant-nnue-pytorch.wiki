@@ -20,6 +20,8 @@ git clone https://github.com/fairy-stockfish/variant-nnue-pytorch.git
 Otherwise you can [download the code as a ZIP](https://github.com/fairy-stockfish/variant-nnue-pytorch/archive/refs/heads/master.zip) and extract it.
 ## 7. Install dependencies
 https://github.com/fairy-stockfish/variant-nnue-pytorch#setup
+
+Now you should be able to run `python3 train.py -h`. If there are problems with the installed dependencies it might report errors here, so you need to address these before continuing.
 ## 8. Apply code changes
 https://github.com/fairy-stockfish/variant-nnue-pytorch/wiki/NNUE-training#code-changes
 ## 9. Compile training data loader
