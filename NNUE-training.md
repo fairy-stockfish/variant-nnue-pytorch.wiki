@@ -7,7 +7,7 @@
 * Training data (.bin) from the previous step
 
 ### Code changes
-The training data generator prints the required code changes for the training code when setting a given variant with `setoption name UCI_Variant value yourvariantname`. Just check out a new branch in the variant-nnue-pytorch repository with git and apply the changes for a given variant there. Usually you should simply rely on what the training data generator prints, so you likely won't need to manually change the values but just copy and paste the code fragments to the corresponding place in the code. These are the code fragments that need to be replaced:
+The training data generator writes the required settings files for the training code when specifying the variant and the target directory in `trainer_config yourvariant /your/target/directory`. Just check out a new branch in the variant-nnue-pytorch repository with git and copy the new files for a given variant there. Usually you should simply rely on what the training data generator writes, so you likely won't need to manually change the values, but it is good to double check if the values are as expected (e.g., board size). These are the files that need to be replaced:
 * [variant.h](../blob/master/variant.h): The `PIECE_COUNT` is the maximum number of pieces on the board. The `KING_SQUARES` needs to be changed to 9 for Xiangqi/Janggi and to 1 for variants without kings. Remember to always [recompile the training data loader](../#build-the-fast-dataloader) after updating this file.
 ```
 #define FILES 8
