@@ -1,14 +1,12 @@
 If you are new to NNUE, you might want to start reading about NNUE itself in the [Fairy-Stockfish wiki](https://github.com/fairy-stockfish/Fairy-Stockfish/wiki/NNUE).
 
-Since the variant NNUE training code is based on https://github.com/glinscott/nnue-pytorch, you can also have a look at its documentation, e.g., [its wiki](https://github.com/glinscott/nnue-pytorch/wiki), for additional information. However, keep in mind that official Stockfish already switched to different architectures, so architecture related information might not apply here, since Fairy-Stockfish still uses a HalfKAv2 based NNUE architecture. Furthermore Fairy-Stockfish uses a generalized `bin` training data format (with 512 instead of 256 bit) incompatible with the official Stockfish trainer.
-
-For deeper technical insight into the differences between the training data and NNUE networks in Fairy-Stockfish compared to official Stockfish, see the [technical details](./Technical-details).
-
 ## What you need
 * A CUDA capable GPU: https://developer.nvidia.com/cuda-gpus
 * CUDA: https://developer.nvidia.com/cuda-downloads
 * Training data generator: https://github.com/fairy-stockfish/variant-nnue-tools
 * Training code: https://github.com/fairy-stockfish/variant-nnue-pytorch
+
+Note: If you are already familiar with official Stockfish training, be aware that Fairy-Stockfish uses a HalfKAv2 based genalized NNUE architecture, and a generalized `bin` training data format (with 512 instead of 256 bit) incompatible with the official Stockfish trainer. For deeper technical insight into the differences between the training data and NNUE networks in Fairy-Stockfish compared to official Stockfish, see the [technical details](./Technical-details).
 
 ## Steps
 
@@ -44,6 +42,6 @@ When a trained NNUE network performns well in testing, you can upload it via [th
 
 ## Limitations
 * Both the training data generation tool as well as this repository only support the `bin` format and no `binpack` or `plain` formats.
-* Many of the helper scripts/functionality in the training data generation and this repository are not maintained and likely broken. The essential functionality of generating `bin` training data and using it for NNUE training of HalfKAv2 networks with the `train.py` and `serialize.py` scripts is working though.
+* Many of the helper scripts/functionality in the training data generation and this repository are not maintained and likely broken since they rely on chess-specific code. The essential functionality of generating `bin` training data and using it for NNUE training of HalfKAv2 networks with the `train.py` and `serialize.py` scripts is working though.
 
 See the [FAQ](./FAQ) for more info on supported variants and common pitfalls.
