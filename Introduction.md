@@ -6,7 +6,7 @@ If you are new to NNUE, you might want to start reading about NNUE itself in the
 * Training data generator: https://github.com/fairy-stockfish/variant-nnue-tools
 * Training code: https://github.com/fairy-stockfish/variant-nnue-pytorch
 
-Note: If you are already familiar with official Stockfish training, be aware that Fairy-Stockfish uses a HalfKAv2 based genalized NNUE architecture, and a generalized `bin` training data format (with 512 instead of 256 bit) incompatible with the official Stockfish trainer. For deeper technical insight into the differences between the training data and NNUE networks in Fairy-Stockfish compared to official Stockfish, see the [technical details](./Technical-details).
+**Note:** If you are already familiar with official Stockfish training, be aware that Fairy-Stockfish uses a HalfKAv2 based genalized NNUE architecture, and a generalized `bin` training data format (with 512 instead of 256 bit) incompatible with the official Stockfish trainer. For deeper technical insight into the differences between the training data and NNUE networks in Fairy-Stockfish compared to official Stockfish, see the [technical details](./Technical-details).
 
 ## Steps
 
