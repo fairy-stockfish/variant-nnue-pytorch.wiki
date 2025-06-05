@@ -2,7 +2,6 @@ If you are new to NNUE, you might want to start reading about NNUE itself in the
 
 ## What you need
 * A CUDA capable GPU: https://developer.nvidia.com/cuda-gpus
-* CUDA: https://developer.nvidia.com/cuda-downloads
 * Training data generator: https://github.com/fairy-stockfish/variant-nnue-tools
 * Training code: https://github.com/fairy-stockfish/variant-nnue-pytorch
 
