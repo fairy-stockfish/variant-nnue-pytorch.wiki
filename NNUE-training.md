@@ -1,6 +1,5 @@
 ## What you need
 * A CUDA capable GPU: https://developer.nvidia.com/cuda-gpus
-* CUDA: https://developer.nvidia.com/cuda-downloads
 * Training code: https://github.com/fairy-stockfish/variant-nnue-pytorch
 * Python
 * Cmake and C++ compiler
