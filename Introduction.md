@@ -40,7 +40,7 @@ In order to test a trained NNUE network, there are several options depending on 
 When a trained NNUE network performns well in testing, you can upload it via [this form](https://forms.gle/8Am9LTqXQJo43ps79) to make it available [here](https://drive.google.com/drive/folders/1m5PpiI3Kjzk_ow7F5RkwKnbO0Td-qb9J?usp=sharing). After that, please also update the [list of current strongest NNUE networks](https://fairy-stockfish.github.io/nnue/#current-best-nnue-networks) by raising a pull request against the [NNUE page in the website repository](https://github.com/fairy-stockfish/fairy-stockfish.github.io/blob/main/nnue.markdown#current-best-nnue-networks), so that others can easily find the network you trained.
 
 ## Limitations
-* Both the training data generation tool as well as this repository only support the `bin` format and no `binpack` or `plain` formats.
-* Many of the helper scripts/functionality in the training data generation and this repository are not maintained and likely broken since they rely on chess-specific code. The essential functionality of generating `bin` training data and using it for NNUE training of HalfKAv2 networks with the `train.py` and `serialize.py` scripts is working though.
+* Both the training data generation tool as well as this repository only support the `bin` format and no `binpack`.
+* Many of the helper scripts/functionality in this repository are not maintained and likely broken since they rely on chess-specific code. The essential functionality of generating `bin` training data and using it for NNUE training of HalfKAv2 networks with the `train.py` and `serialize.py` scripts is working though.
 
 See the [FAQ](./FAQ) for more info on supported variants and common pitfalls.
