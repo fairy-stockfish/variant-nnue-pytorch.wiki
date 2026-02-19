@@ -18,7 +18,7 @@ The first step in the training of NNUE networks is the generation of training da
 See the page on [training data generation](./Training-data-generation) in this wiki for more details.
 
 ### NNUE training
-In order to run NNUE training for specific variants, the code requires minor adjustments to specify board size, piece types, etc. The reason for that is that the training code is variant-agnostic and other than those minor adaptations has no knowledge of the rules of the variants. The training data generator prints the recommended training code changes when setting a variant using the `UCI_Variant`, you just need to apply these changes to the [variant.h](../blob/master/variant.h) and [variant.py](../blob/master/variant.py) files in the training code.
+In order to run NNUE training for specific variants, the code requires minor adjustments to specify board size, piece types, etc. The reason for that is that the training code is variant-agnostic and other than those minor adaptations has no knowledge of the rules of the variants. The training data generator writes the required settings files for the training code when specifying the variant and the target directory in `trainer_config yourvariant /your/target/directory`.
 
 After that you can run the main `train.py` script to train an NNUE network with generated training data. As a final step of the training the generated network needs to be transformed to the format compatible with Fairy-Stockfish using the `serialize.py` script.
 
